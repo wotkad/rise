@@ -24,12 +24,8 @@
       "yarn prettify:js-defaults"
     ]
   },
-  "husky": {
-    "hooks": {
-      "pre-commit": "yarn prettify:staged"
-    }
-  },
   "scripts": {
+    "prepare": "husky",
     "build": "yarn --silent production",
     "production": "cross-env NODE_NO_WARNINGS=1 yarn --silent production:sequence",
     "production:sequence": "rimraf build && webpack --env mode=production --config ./webpack.config --progress && yarn --silent production:metatag && yarn --silent reports:performance && yarn --silent reports:lighthouse && yarn --silent reports:a11y && yarn --silent production:service-worker && ncp reports build/reports",

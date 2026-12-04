@@ -1125,7 +1125,7 @@ yarn prettify:all                          # линтинг всего прое�
 
 ```bash
 yarn reports:performance                   # Performance Report: сравнение веса JS, CSS, IMG, FONTS
-yarn reports:lighthouse                    # Lighthouse Report (только при запущенном dev)
+yarn reports:lighthouse                    # Lighthouse Report (запускается при build)
 yarn reports:a11y                          # Accessibility Report через pa11y/axe-core
 yarn reports:content                       # Content Report (title, description, alt, SCSS)
 ```
@@ -1507,16 +1507,16 @@ ErrorDocument 500 https://yourwebsite.ru/500
 
 RewriteEngine On
 
+# Перенаправление с www на основной домен
+RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
 # Перенаправление HTTP → HTTPS
 RewriteCond %{HTTPS} off
-RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI}
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # Добавление расширения .html к страницам без него
-RewriteRule ^(\w+)$ $1.html [NC]
-
-# Перенаправление с www на основной домен
-RewriteCond %{HTTP_HOST} ^www\.(.*)$
-RewriteRule ^(.*)$ http://%1/$1 [L,R=301]
+RewriteRule ^(\w+)$ $1.html [NC,L]
 ```
 
 Что делает каждая часть:
@@ -1578,7 +1578,7 @@ namespace: post
 
 ## 11.1 Автоматическая оптимизация изображений
 
-При добавлении изображений в папку `images`, автоматически конвертирует в формат `.webp`, а также создаёт превью.
+При добавлении изображений в папку `images`, плагин оптимизации `images` автоматически конвертирует их в формат `.webp`, а также создаёт превью.
 
 * Конвертиртация в `.webp`
 * Создание превью для `<picture>`
@@ -1606,7 +1606,7 @@ Cохраняет отчёты в ()`/reports/performance`).
 
 ## 11.4 Lighthouse Report
 
-Аудит производительности и SEO (только при запущенном dev), сохраняет отчёты в (`/reports/lighthouse`).
+Аудит производительности и SEO, сохраняет отчёты в (`/reports/lighthouse`).
 
 ## 11.5 Умное кэширование через Service Worker
 
@@ -1646,6 +1646,7 @@ if ('serviceWorker' in navigator) {
 
 # 📂 12. Файловая структура
 
+- `.husky`: Конфигурация Husky.
 - `build`: Динамическая директория которая создаётся при выполнении команды `yarn build`. Сборка проекта будет размещена здесь и готова к установке на сервер. Никаких изменений здесь не требуется.
 - `node_modules`: Содержит все зависимости проекта. **Не следует изменять какие-либо файлы.**
 - `plugins`: Вспомогательные скрипты.
@@ -1675,7 +1676,7 @@ if ('serviceWorker' in navigator) {
   - `reports`: Скрипты для создания отчётов.
     - `a11y`: Генератор отчёта о доступности.
     - `content`: Генератор отчёта о контенте.
-    - `lighthouse`: Генератор отчёта lighthouse (работает только в dev-режиме).
+    - `lighthouse`: Генератор отчёта lighthouse.
     - `performance`: Генератор отчёта о размерах файлов.
 - `reports`: Директория для отчётов.
   - `a11y`: Отчёт о доступности.
